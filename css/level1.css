@@ -1,0 +1,316 @@
+section.level1 {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Guide styles */
+.guide {
+  display: none;
+  font-size: 1.5rem;
+  color: #333;
+  text-align: center;
+  padding: 30px;
+  background: #f0f0f0;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.5s ease;
+  height: auto;
+}
+
+.guide.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Screen styles */
+.screen {
+  display: none;
+  min-height: 200px;
+  background: #e8f5e9;
+  border-radius: 15px;
+  padding: 40px;
+  margin-bottom: 30px;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.screen i {
+  font-size: 3rem;
+  animation: bounce 1s infinite;
+}
+
+/* Div box that appears over apples */
+.apple-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px dashed #4caf50;
+  width: 90%;
+  height: 80%;
+  border-radius: 15px;
+  background: rgba(76, 175, 80, 0.1);
+  display: none;
+  animation: scaleIn 0.5s ease;
+}
+
+.apple-box.show {
+  display: block;
+}
+
+.apple-box::before {
+  content: "<div>";
+  position: absolute;
+  top: -30px;
+  left: 10px;
+  background: #4caf50;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+.apple-box::after {
+  content: "</div>";
+  position: absolute;
+  bottom: -30px;
+  right: 10px;
+  background: #4caf50;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+/* Input field that appears */
+.input-field {
+  display: none;
+  padding: 15px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  width: 100%;
+  max-width: 400px;
+  animation: slideIn 0.5s ease;
+}
+
+.input-field.show {
+  display: block;
+}
+
+.screen .text {
+  font-size: 1.3rem;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Monaliza image */
+.monaliza {
+  width: 200px;
+  height: 250px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250"><rect fill="%23f4e4c1" width="200" height="250"/><circle cx="100" cy="80" r="40" fill="%23ffd5b4"/><rect x="60" y="110" width="80" height="100" fill="%234a4a4a"/><circle cx="85" cy="75" r="5" fill="%23000"/><circle cx="115" cy="75" r="5" fill="%23000"/><path d="M 85 95 Q 100 100 115 95" stroke="%23000" fill="none" stroke-width="2"/></svg>')
+    center/cover;
+  border-radius: 10px;
+  border: 5px solid #8b6914;
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.monaliza.show {
+  display: block;
+}
+
+/* Choices styles */
+.choices {
+  display: none;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.choices.active {
+  display: block;
+}
+
+.choices button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  margin: 10px 5px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.choices button:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.choices button.correct {
+  background: #4caf50;
+  animation: pulse 0.5s ease;
+}
+
+.choices button.wrong {
+  background: #f44336;
+  animation: shake 0.5s ease;
+}
+
+.choices button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success message */
+.success-message {
+  display: none;
+  background: #4caf50;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 20px;
+  animation: slideUp 0.5s ease;
+}
+
+.success-message.show {
+  display: block;
+}
+
+/* Next button */
+.next-btn {
+  display: none;
+  background: #bee094;
+  color: #333;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 20px auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.next-btn.show {
+  display: block;
+}
+
+.next-btn:hover {
+  background: #a7d07d;
+  transform: scale(1.05);
+}
+
+/* Progress indicator */
+.progress {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}

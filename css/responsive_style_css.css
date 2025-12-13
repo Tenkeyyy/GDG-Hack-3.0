@@ -1,0 +1,161 @@
+/* style.css - Responsive Version */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  outline: none;
+  font-family: "Poppins";
+  list-style: none;
+  border: none;
+}
+
+.chartBox {
+  width: 300px;
+  height: 300px;
+  padding: 20px;
+  border-radius: 20px;
+  border: solid 3px rgba(54, 162, 235, 1);
+  background: white;
+}
+
+section.page {
+  display: none;
+}
+
+section.active {
+  display: flex;
+}
+
+/* Card Component */
+.card {
+  padding: 30px;
+  aspect-ratio: 0.7;
+  background: white;
+  border-radius: 30px;
+  transition: 0.2s ease-in-out;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card .img {
+  width: 50%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: top;
+  justify-content: right;
+  margin: auto;
+}
+
+.card .text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card .text .h3 {
+  font-family: "Lucida Sans" sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.card:hover {
+  cursor: pointer;
+  background-color: lightgray;
+  transform: skew(10deg, -10deg);
+  -moz-transform: skew(10deg, -10deg);
+  -ms-transform: skew(10deg, -10deg);
+  -o-transform: skew(10deg, -10deg);
+  -webkit-transform: skew(10deg, -10deg);
+}
+
+.card .save:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.card .save:hover .svg {
+  fill: #ced8de;
+}
+
+/* ========================================
+   RESPONSIVE MEDIA QUERIES
+   ======================================== */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .card {
+    padding: 25px;
+    border-radius: 25px;
+  }
+
+  .card .img {
+    width: 55%;
+  }
+
+  .card .text .h3 {
+    font-size: 26px;
+  }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+    border-radius: 20px;
+    width: 45vw;
+    max-width: 200px;
+  }
+
+  .card .img {
+    width: 60%;
+  }
+
+  .card .text .h3 {
+    font-size: 22px;
+  }
+
+  /* Disable skew effect on mobile for better usability */
+  .card:hover {
+    transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    -o-transform: scale(1.05);
+    -webkit-transform: scale(1.05);
+  }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .card {
+    padding: 15px;
+    border-radius: 15px;
+    width: 42vw;
+    max-width: 180px;
+  }
+
+  .card .img {
+    width: 65%;
+  }
+
+  .card .text .h3 {
+    font-size: 18px;
+  }
+
+  /* Simple scale effect for small screens */
+  .card:hover {
+    transform: scale(1.03);
+    -moz-transform: scale(1.03);
+    -ms-transform: scale(1.03);
+    -o-transform: scale(1.03);
+    -webkit-transform: scale(1.03);
+  }
+}

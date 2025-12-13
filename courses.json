@@ -1,0 +1,37 @@
+[
+  {
+    "img": "./asset/courses/image 75.png",
+    "title": "C++",
+    "color1": "#ABF0FF",
+    "color2": "#2196F3",
+    "kidsPic": "./asset/courses/kids/Layer 2.png"
+  },
+  {
+    "img": "./asset/courses/image 80.png",
+    "title": "Java Script",
+    "color1": "#FFF17A",
+    "color2": "#B1A00B",
+    "kidsPic": "./asset/courses/kids/lion.png"
+  },
+  {
+    "img": "./asset/courses/3096988 1.png",
+    "title": "C",
+    "color1": "#96A5F6",
+    "color2": "#1B234F",
+    "kidsPic": "./asset/courses/kids/girl.png"
+  },
+  {
+    "img": "./asset/courses/image 81.png",
+    "title": "HTML",
+    "color1": "#F99571",
+    "color2": "#994324",
+    "kidsPic": "./asset/courses/kids/bird.png"
+  },
+  {
+    "img": "./asset/courses/Group (1).png",
+    "title": "Python",
+    "color1": "#82C5FB",
+    "color2": "#4B8BBE",
+    "kidsPic": "./asset/courses/kids/Boy.png"
+  }
+]
